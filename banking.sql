@@ -97,12 +97,36 @@ END$$
 DELIMITER ;
 
 
+mysql> insert into accounts values(103,'Anjali',1000);
+Query OK, 1 row affected (0.01 sec)
 
+mysql> insert into transactions values(4,103,250,'Deposite',NOW());
+Query OK, 1 row affected (0.01 sec)
+mysql> select * from accounts;
++------------+--------+---------+
+| account_id | name   | balance |
++------------+--------+---------+
+|        101 | Deepu  | 1100.00 |
+|        102 | Rahul  | 2000.00 |
+|        103 | Anjali | 1000.00 |
++------------+--------+---------+
+3 rows in set (0.00 sec)
 
-INSERT INTO accounts VALUES (101, 'Anjali', 1000);
+mysql> select * from transactions;
++--------+------------+---------+----------+---------------------+
+| txn_id | account_id | amount  | txn_type | txn_date            |
++--------+------------+---------+----------+---------------------+
+|      1 |        101 |  500.00 | Deposit  | 2026-04-01 21:56:32 |
+|      2 |        101 |  200.00 | Withdraw | 2026-04-01 21:56:32 |
+|      3 |        102 | 1000.00 | Deposit  | 2026-04-01 21:56:32 |
+|      4 |        103 |  250.00 | Deposite | 2026-04-01 22:00:44 |
++--------+------------+---------+----------+---------------------+
+4 rows in set (0.00 sec)
 
-INSERT INTO transactions(account_id, amount, txn_type)
-VALUES (101, 500, 'Deposit');
-
-INSERT INTO transactions(account_id, amount, txn_type)
-VALUES (101, 200, 'Withdraw');
+mysql> select * from logs;
++--------+--------------------------------------------------+---------------------+
+| log_id | message                                          | log_time            |
++--------+--------------------------------------------------+---------------------+
+|      1 | Transaction of 250.00 withdrawn from Account 103 | 2026-04-01 22:00:44 |
++--------+--------------------------------------------------+---------------------+
+1 row in set (0.00 sec)
